@@ -1,0 +1,671 @@
+:root {
+    --primary-color: #ff6b6b;
+    --secondary-color: #feca57;
+    --accent-color: #1dd1a1;
+    --text-color: #2f3542;
+    --bg-color: #fffdf5; /* Changing main screen background to light yellow */
+    --danger-color: #ff4757;
+}
+
+#game-container {
+    background: white;
+    width: 100%;
+    max-width: 1200px; /* Nice big wide window */
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    padding: 20px; /* standard padding */
+    display: flex;
+    flex-direction: column;
+    min-height: 90vh; /* Allow it to grow if content is tall */
+    margin: 20px auto; /* Centered with breathing room */
+}
+
+body {
+    font-family: 'Fredoka', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Start from top so it handles scrolling better */
+    min-height: 100vh;
+    overflow-y: auto; /* Let users scroll if the screen is too small! */
+}
+
+/* Start Screen */
+#start-screen {text-align: center; padding: 20px 0; flex: 1; display:flex; flex-direction:column; min-height: 600px;}
+#restaurant-selection-container {position: relative; flex: 1; margin-top: 20px; border-radius: 12px; overflow: auto; background-color: #8fd9e8; box-shadow: inset 0 0 20px rgba(0,0,0,0.15); border: 4px solid #f4e8c1; cursor: grab;}
+#restaurant-selection {position: absolute; width: 1900px; height: 1240px; top: 0; left: 0;}
+#restaurant-selection::before {content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #2ecc71; -webkit-mask-image: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg'); -webkit-mask-size: 100% 100%; -webkit-mask-position: center; -webkit-mask-repeat: no-repeat; mask-image: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg'); mask-size: 100% 100%; mask-position: center; mask-repeat: no-repeat; z-index: 1;}
+.restaurant-btn {position: absolute; background: #e74c3c; color: white; width: 60px; height: 60px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); margin-top: -30px; margin-left: -30px; font-size: 0.7em; font-weight: bold; cursor: pointer; transition: transform 0.2s, background 0.2s; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: -2px 2px 5px rgba(0,0,0,0.3); text-align: center; line-height: 1.1; padding: 5px; z-index: 2; border:none;}
+.restaurant-btn .pin-content {transform: rotate(45deg); display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; font-size:1.5em;}
+.restaurant-btn::after {content: ''; position: absolute; width: 10px; height: 10px; background: white; border-radius: 50%; top: 40%; left: 40%; transform: translate(-50%, -50%); opacity: 0.3;}
+.restaurant-btn:hover {transform: rotate(-45deg) scale(1.15); background: #c0392b; z-index: 10; box-shadow:none;}
+.country-us { top: 308px; left: 420px; }
+.country-it { top: 340px; left: 960px; }
+.country-fr { top: 315px; left: 900px; }
+.country-cn { top: 347px; left: 1440px; }
+.country-jp { top: 348px; left: 1630px; }
+/* Game Screen */
+#game-screen {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    flex: 1; /* Stretch to fill container */
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.stats {
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+.mission-box {
+    background: #dfe6e9;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.9em;
+}
+
+#quit-btn {
+    background: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Restaurant First-Person View */
+#restaurant-view {
+    flex: 1;
+    min-height: 600px; /* Force the dining area to be tall enough to show the bubble! */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border-radius: 12px;
+    background-color: #f5f6fa;
+}
+
+/* Background themes */
+#restaurant-view.theme-jp {
+    background: #fdf5e6 url('./Japan background.jpg') no-repeat top center;
+    background-size: 100% 100%; /* Stretch width and height independently to fill the entire area without cropping */
+}
+
+#restaurant-view.theme-jp #counter-area {
+    background: #cd853f; /* Japanese wood style */
+    border-top: 10px solid #8b4513; 
+    background-image: none;
+}
+#restaurant-view.theme-cn {
+    background: #ff7675 url('./China background.webp') no-repeat top center;
+    background-size: 100% 100%; /* Stretch width and height independently to fill the entire area without cropping */
+}
+
+#restaurant-view.theme-cn #counter-area {
+    background: #c0392b; 
+    border-top: 10px solid #e74c3c; /* Red tones matching Chinese restaurants */
+    background-image: none;
+}
+
+#restaurant-view.theme-us {
+    background: #eccc68 url('./USA background.avif') no-repeat top center;
+    background-size: 100% 100%; /* Stretch width and height independently to fill the entire area without cropping */
+}
+
+#restaurant-view.theme-it {
+    background: #ffffff url('./Italy background.jpg') no-repeat top center;
+    background-size: 100% 100%; /* Stretch width and height independently to fill the entire area without cropping */
+}
+
+#restaurant-view.theme-it #counter-area {
+    background: #27ae60; 
+    border-top: 10px solid #2ecc71; /* Green tone from image */
+    background-image: none;
+}
+
+
+#dining-area {
+    flex: 10; /* Takes up most of the screen now to display the customer fully */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end; /* Push customer towards the counter */
+    padding-bottom: 20px; /* Adjusted spacing */
+}
+
+#customer-queue {
+    position: absolute;
+    top: 15px;
+    left: 15px; /* Moved to the left side */
+    display: flex;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px 25px;
+    border-radius: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    backdrop-filter: blur(8px);
+    transform: scale(1.2); /* Expand the queue box */
+    transform-origin: top left; /* Changed from top right so it scales properly on the left */
+}
+
+.queue-customer {
+    width: 40px;
+    height: 40px;
+    background: #bdc3c7;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em; /* Bigger faces in queue */
+    border: 2px solid white;
+    overflow: hidden; /* Hide any overflow if the image goes out */
+}
+
+.queue-customer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top; /* Focus on the face for the queue avatars */
+}
+
+/* Active Customer */
+#active-customer-area {
+    /* Puts customer directly over the counter */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.customer-card {
+    text-align: center;
+    position: relative;
+    transform: scale(1.0); /* Reset scale to normal */
+}
+
+.customer-avatar {
+    font-size: 7em; /* Revert customer face size */
+    margin-bottom: -20px; /* Overlap with counter more closely */
+    position: relative;
+    z-index: 5;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));
+}
+
+.customer-avatar img {
+    height: 260px; /* Medium size for the body image */
+    width: auto;
+    object-fit: contain;
+}
+
+.order-bubble {
+    background: white;
+    border: 4px solid var(--primary-color);
+    border-radius: 20px;
+    padding: 20px;
+    position: absolute;
+    bottom: 110%; /* Anchor from the bottom so it grows upwards! */
+    left: 75%; /* Revert position */
+    width: max-content;
+    min-width: 250px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    z-index: 10;
+    /* Removed transform scale to revert bubble size */
+}
+
+.order-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.order-list-section {
+    flex: 1;
+    min-width: 150px;
+    padding-right: 15px;
+    border-right: 2px dashed #eee;
+}
+
+.patience-section {
+    display: flex;
+    flex-direction: row; /* Side by side */
+    align-items: center;
+    gap: 8px; /* space between bar and emojis */
+}
+
+.patience-icon-vertical {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100px; /* match bar height */
+    font-size: 1.2em;
+}
+
+.patience-container {
+    width: 14px;
+    height: 100px; /* Vertical Bar */
+    background: #dfe6e9;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.patience-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 100%; /* controlled by JS for vertical height */
+    background: var(--accent-color);
+    width: 100%;
+    transition: height 0.1s linear, background-color 0.5s;
+}
+
+/* Tail of the speech bubble */
+.order-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 20px;
+    border-width: 15px 15px 0 0;
+    border-style: solid;
+    border-color: var(--primary-color) transparent transparent transparent;
+}
+.order-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 23px;
+    border-width: 5px 5px 0 0;
+    border-style: solid;
+    border-color: white transparent transparent transparent;
+    z-index: 1;
+}
+
+
+/* Counter Area (Foreground) */
+#counter-area {
+    flex: 1.2; /* Shrink the counter back down so the picture gets more space */
+    background: #ecf0f1;
+    border-top: 10px solid #bdc3c7; /* Counter edge */
+    box-shadow: 0 -10px 20px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 6; /* Be in front of the customer's body */
+    padding: 15px; /* Back to a normal padding so it doesn't take too much height */
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Center the items inside */
+    background-image: repeating-linear-gradient(to right, transparent, transparent 40px, rgba(0,0,0,0.05) 40px, rgba(0,0,0,0.05) 41px);
+}
+
+/* Specific styling for the USA Theme counter */
+#restaurant-view.theme-us #counter-area {
+    background: #d35400; /* Deep red/orange counter from the image */
+    border-top: 10px solid #e74c3c;
+    background-image: none; /* remove default lines */
+}
+
+#food-on-counter {
+    display: flex;
+    gap: 15px; /* Normal gap */
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end; /* Align to the bottom of the counter for realistic look */
+    width: 100%;
+}
+
+.counter-food-item {
+    background: white;
+    border-radius: 12px;
+    padding: 10px; /* Reduced padding */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    min-width: 90px; /* Regular width */
+    min-height: 100px; /* Smaller height again */
+}
+
+/* Specific item styling for USA theme (removing white box and making them look like plates/grills) */
+#restaurant-view.theme-us .counter-food-item {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    justify-content: flex-end; /* Push emoji to bottom */
+}
+
+#restaurant-view.theme-us .counter-food-item .food-plate {
+    font-size: 5em; /* Make them look larger, like actual props */
+    margin-bottom: 0;
+    filter: drop-shadow(0 8px 5px rgba(0,0,0,0.5));
+}
+
+#restaurant-view.theme-us .counter-food-item .food-label {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 1.1em;
+    margin-top: -15px; /* Pull it up slightly overlapping the food */
+    z-index: 10;
+}
+
+.counter-food-item .food-plate {
+    font-size: 3.5em; /* Make emoji bigger */
+    margin-bottom: 12px; /* Space between emoji and label */
+}
+
+.counter-food-item .food-plate img {
+    height: 1.2em; /* Ensure the image scales nicely with the font-size of the container */
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+}
+
+.counter-food-item .food-label {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.food-plate {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+
+.food-label {
+    font-weight: bold;
+    color: #333;
+    font-size: 0.9em;
+}
+
+.order-items {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start; /* Left align items */
+    gap: 8px; /* Slightly tighter gap */
+    max-width: 350px; /* Let it expand wider so it doesn't get too tall */
+}
+
+.order-item {
+    background: #ffeaa7;
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    user-select: none;
+    border: 2px solid #fdcb6e;
+}
+
+.order-item:hover {
+    transform: scale(1.05);
+    background: #ffd32a;
+}
+
+.order-item.served {
+    text-decoration: line-through;
+    opacity: 0.5;
+    background: #81ecec;
+}
+
+/* Controls */
+#controls-area {
+    margin-top: 20px;
+    text-align: center;
+    background: #eee;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+#mic-status {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+}
+
+.status-listening {
+    color: var(--danger-color);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+#speech-feedback {
+    color: #666;
+    font-style: italic;
+    min-height: 1.2em;
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}
+
+#level-grid button {
+    /* transition overrides for level buttons */
+    transition: transform 0.2s, background 0.3s;
+}
+
+#level-grid button:not([style*="not-allowed"]):hover {
+    transform: scale(1.05); /* Enlarge slightly on hover */
+    filter: brightness(1.1);
+}
+
+/* Modal */
+#modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+#modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    width: 80%;
+    max-width: 400px;
+}
+
+#modal-action-btn:hover {
+    background: var(--secondary-color);
+}
+
+/* Modal */
+#modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+#modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    width: 80%;
+    max-width: 400px;
+}
+
+#modal-action-btn, #modal-map-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-top: 20px;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+#modal-action-btn:hover {
+    background: var(--secondary-color);
+}
+
+#modal-map-btn {
+    background: #95a5a6;
+}
+#modal-map-btn:hover {
+    background: #7f8c8d;
+}
+
+/* Countdown Overlay */
+#countdown-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+#countdown-number {
+    font-size: 15rem;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    animation: pulse-count 1s infinite;
+}
+
+@keyframes pulse-count {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+}
+
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.level-btn {
+    padding: 15px;
+    font-size: 1.5em;
+    font-weight: bold;
+    border: 3px solid var(--primary-color);
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.level-btn:hover:not(:disabled) {
+    background: var(--accent-color);
+    color: white;
+    transform: scale(1.05);
+}
+
+.level-btn:disabled {
+    background: #e0e0e0;
+    border-color: #bdc3c7;
+    color: #7f8c8d;
+    cursor: not-allowed;
+}
+
+#level-select-screen {
+    text-align: center;
+    padding-top: 50px;
+}
+
+#restaurant-selection-container::-webkit-scrollbar { display: none; }
+
+.form-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.boss-emoji {
+    font-size: 8em;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+}
+
+.order-receipt {
+    background: #fffdf5;
+    border: 2px dashed #ccc;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 2px 5px 15px rgba(0,0,0,0.1);
+    min-width: 250px;
+    position: relative;
+}
+
+.receipt-header {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+
+#restaurant-view.theme-fr {
+    background: url('./French background.png') no-repeat top center;
+    background-size: 100% 100%;
+}
+#restaurant-view.theme-fr #counter-area {
+    background: rgba(255, 255, 255, 0.5); /* Semi-transparent to let background show */
+    border-top: 5px solid rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(2px);
+}
+
+
+
+
+h1, h2, h3 {
+    font-family: 'Chewy', cursive;
+    letter-spacing: 1px;
+}
+
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-50px) scale(1.2); opacity: 0; }
+}
